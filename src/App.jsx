@@ -3,7 +3,7 @@ import { Routes, Route } from "react-router-dom";
 
 // Layouts
 import ProtectedRoute from "./routes/ProtectedRoute";
-import ProtectedLayout from "./layouts/ProtectedLayout";
+import SidebarLayout from "./layouts/SidebarLayout";   // ⬅️ NEW
 import PublicLayout from "./layouts/PublicLayout";
 
 // Public pages
@@ -14,10 +14,10 @@ import RegisterPage from "./pages/public/RegisterPage";
 // Protected pages
 import Dashboard from "./pages/protected/Dashboard";
 import Profile from "./pages/protected/Profile";
-import SearchProfiles from "./pages/protected/SearchProfiles"; 
-import Listings from "./pages/protected/Listings";             
-import Matches from "./pages/protected/Matches";             
-import Messages from "./pages/protected/Messages";             
+import SearchProfiles from "./pages/protected/SearchProfiles";
+import Listings from "./pages/protected/Listings";
+import Matches from "./pages/protected/Matches";
+import Messages from "./pages/protected/Messages";
 
 export default function App() {
   return (
@@ -32,7 +32,9 @@ export default function App() {
 
       {/* PROTECTED ROUTES */}
       <Route element={<ProtectedRoute />}>
-        <Route element={<ProtectedLayout />}>
+
+        {/* ⬇️ REPLACE ProtectedLayout WITH SidebarLayout */}
+        <Route element={<SidebarLayout />}>
 
           {/* Shared for all authenticated users */}
           <Route path="/dashboard" element={<Dashboard />} />
